@@ -70,12 +70,12 @@ About **₹5,800** before delivery and without the electrician, if you have a sp
 |---|---|
 | Seeed XIAO nRF52840 with Wio-SX1262 radio and antenna, sold as a kit ([Robocraze](https://robocraze.com/products/seeed-studio-xiao-nrf52840-module-wio-sx1262-kit-for-meshtastic)) | 1,519 |
 | LiPo cell 103450, 3.7 V 1800 mAh, with protection board ([Probots](https://probots.co.in/3-7v-1800mah-lipo-battery-103450-open-ended.html)) | 339 |
-| TP4056 charger board, USB-C, with protection: B+, B−, OUT+ and OUT− pads ([Robocraze](https://robocraze.com/products/tp4056-battery-charger-c-type-module-with-protection-1)) | 18 |
+| TP4056 charger board, USB-C, with protection: B+, B−, OUT+ and OUT− pads ([Robocraze](https://robocraze.com/products/tp4056-battery-charger-c-type-module-with-protection-1)). Or our own [board with a temperature sensor](https://github.com/boodskap/lora-receiver/tree/main/hardware/battery-pack-pcb), which stops charging when the cell is too hot or cold. Nobody has made or tested that one yet | 18 |
 | Magnetic spring contact pair, 2-pin ([Probots](https://probots.co.in/2p-magnetic-spring-loaded-pogo-pin-male-female-connector-socket-2-54-mm-pitch-dip.html)) | 149 |
 | Push button PBS-110, normally open, 7 mm thread ([FlyRobo](https://www.flyrobo.in/pbs-110-push-button-switch-press-through-green)) | 29 |
 | Transistor BC337 ([DNA Tech](https://www.dnatechindia.com/bc-337-npn-transistor.html)) | 5 |
 | Diode 1N4007, and a resettable fuse with 200 mA hold current | 15 (est.) |
-| Resistors: two of 1 kΩ, one each of 10, 47 and 100 kΩ. A green 3 mm LED | 20 (est.) |
+| Resistors: three of 1 kΩ, one each of 10, 47 and 100 kΩ. A green 3 mm LED | 20 (est.) |
 | Piece of perforated board, 19 × 28 mm. Not needed with the [circuit board](#circuit-board) | 20 (est.) |
 | M2.5 × 8 mm screws: 3 pan head for the pack, 4 countersunk for the lid | 30 (est.) |
 | Wall screws with plugs: two 4 mm pan head, two 3.5 mm countersunk | 20 (est.) |
@@ -138,6 +138,7 @@ Also as a [PDF to print](docs/wiring_diagram.pdf).
 | Battery pack +, − | XIAO BAT+, BAT− pads |
 | Phone charger's cable | XIAO's own USB-C socket |
 | XIAO 5V | 200 mA resettable fuse, and from there to the coil lead's A1 wire |
+| 1 kΩ | Between the XIAO's 5V and GND. It drains an idle charger, so that a power cut is noticed quickly |
 | Coil lead's A2 wire | BC337 collector |
 | BC337 emitter | GND |
 | D6 | 1 kΩ, and from there to the BC337's base |
@@ -190,12 +191,12 @@ What differs from the hand wiring:
 | J2 `COIL`, JST XH, 3 pins, the middle one free | The coil lead, `A1` and `A2` |
 | J3 `LID`, JST XH, 4 pins | `L+` and `L-` to the light, the two `B` to the button |
 
-The three plugs have different sizes, so that they can't be swapped. The resistor for the light is on the board.
+The three plugs have different sizes, so that they can't be swapped. The resistor for the light and the 1 kΩ from 5V to GND are on the board.
 
 1. Solder the small parts first, or have the board maker do it, and then the three sockets. C1 and C2 have to be on before the radio board covers them.
 2. Solder a short stiff wire to each BAT pad under the XIAO, straight down. Put the XIAO on, its USB socket at the side marked USB, with these wires through the two inner holes. Check that they touch nothing else, solder them and the 14 pins, and cut them to 2 mm or less.
 3. Solder two rows of seven pins for the radio board. Plug it on **face down, with its button at the end marked BUTTON**. The wrong way round puts the supply on the wrong pins. Fit the antenna.
-4. Check with a meter that BAT+ and GND, 3V3 and GND, and 5V and GND are not joined.
+4. Check with a meter that BAT+ and GND, 3V3 and GND, and 5V and GND are not joined. About 1 kΩ between 5V and GND is right: that is resistor R7.
 5. Give it power from USB first, without the battery and the coil lead, and load the program. Then unplug USB, check the battery's plus and minus with a meter, and plug it in.
 6. Lay the board on the three posts in the case and hold it with three **M2 × 5 mm** screws. Longer ones come through the back.
 

@@ -9,7 +9,7 @@ LID,J3,JST_XH_B4B-XH-A_1x04_P2.50mm_Vertical,B4B-XH-A,"JST XH socket, 4 pins, up
 AO3401A,Q1,SOT-23,AO3401A,"P-channel MOSFET, SOT-23",1,,board maker or by hand
 BC817-40,Q2,SOT-23,BC817-40,"NPN transistor 500 mA, SOT-23, pins 1 B, 2 E, 3 C",1,,board maker or by hand
 100k,"R1,R5",R_0805_2012Metric,100k 1% 0805,"Resistor 100k, 0805",2,,board maker or by hand
-1k,"R2,R6",R_0805_2012Metric,1k 1% 0805,"Resistor 1k, 0805",2,,board maker or by hand
+1k,"R2,R6,R7",R_0805_2012Metric,1k 1% 0805,"Resistor 1k, 0805",3,,board maker or by hand
 10k,R3,R_0805_2012Metric,10k 1% 0805,"Resistor 10k, 0805",1,,board maker or by hand
 47k,R4,R_0805_2012Metric,47k 1% 0805,"Resistor 47k, 0805",1,,board maker or by hand
 XIAO nRF52840,U1,XIAO_nRF52840_Pins,Seeed 102010710 (kit),"XIAO of the kit, with its pins",1,,by hand
