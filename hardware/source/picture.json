@@ -1,0 +1,277 @@
+{
+ "model": "model.json",
+ "out": "docs/images",
+ "looks": {
+  "case": "white",
+  "lid": "white",
+  "pack": "blue",
+  "cover": "blue",
+  "cell": "lipo",
+  "charger": "board",
+  "radio": "xiao_radio:180",
+  "driver": "board",
+  "plug": "grey",
+  "button": "red",
+  "led": "green"
+ },
+ "cutaway": {
+  "turn": {
+   "x": 90
+  },
+  "cut": [
+   "lid",
+   "pack"
+  ],
+  "plane": {
+   "axis": "z",
+   "at": 21.0,
+   "remove": "+"
+  },
+  "view": [
+   0.25,
+   -1,
+   0.35
+  ],
+  "scene": [
+   {
+    "name": "wall",
+    "box": [
+     210,
+     300,
+     6
+    ],
+    "at": [
+     14,
+     122,
+     -3
+    ],
+    "look": "wall"
+   },
+   {
+    "name": "enclosure",
+    "box": [
+     76,
+     96,
+     112
+    ],
+    "at": [
+     -24,
+     212,
+     56
+    ],
+    "look": "grey"
+   },
+   {
+    "name": "breakerbox",
+    "box": [
+     56,
+     72,
+     42
+    ],
+    "at": [
+     56,
+     212,
+     21
+    ],
+    "look": "white"
+   },
+   {
+    "name": "window",
+    "box": [
+     36,
+     40,
+     2
+    ],
+    "at": [
+     56,
+     212,
+     43
+    ],
+    "look": "dark"
+   },
+   {
+    "name": "lever",
+    "box": [
+     22,
+     8,
+     7
+    ],
+    "at": [
+     56,
+     212,
+     46
+    ],
+    "look": "steel"
+   },
+   {
+    "name": "joiner",
+    "cylinder": [
+     4,
+     18
+    ],
+    "axis": "x",
+    "at": [
+     19,
+     212,
+     15
+    ],
+    "look": "grey"
+   },
+   {
+    "name": "lead",
+    "cylinder": [
+     3,
+     82
+    ],
+    "axis": "y",
+    "at": [
+     -24,
+     124,
+     11
+    ],
+    "look": "black"
+   },
+   {
+    "name": "cable",
+    "cylinder": [
+     2.1,
+     60
+    ],
+    "axis": "x",
+    "at": [
+     69,
+     54,
+     11.1
+    ],
+    "look": "rubber"
+   }
+  ],
+  "labels": {
+   "radio": [
+    "XIAO + LoRa radio",
+    "gets the order"
+   ],
+   "driver": [
+    "Driver board",
+    "5 V for the relay's coil"
+   ],
+   "button": [
+    "Button",
+    "on and off by hand"
+   ],
+   "pack": [
+    "Battery pack",
+    "snaps out"
+   ],
+   "cell": [
+    "LiPo battery",
+    "reports a power cut"
+   ],
+   "enclosure": [
+    "Rated enclosure",
+    "relay, by an electrician"
+   ],
+   "lead": [
+    "Coil lead",
+    "5 V only"
+   ],
+   "cable": [
+    "USB cable",
+    "from a phone charger"
+   ],
+   "breakerbox": [
+    "Breaker box",
+    "cuts the mains by hand"
+   ]
+  }
+ },
+ "exploded": {
+  "view": [
+   0.6,
+   -1,
+   0.7
+  ],
+  "rows": [
+   [
+    "button",
+    "led"
+   ],
+   "lid",
+   [
+    "driver",
+    "radio",
+    "plug"
+   ],
+   "pack",
+   [
+    "cell",
+    "charger"
+   ],
+   "cover",
+   "case"
+  ],
+  "shift": {
+   "led": [
+    -10,
+    0,
+    0
+   ],
+   "plug": [
+    14,
+    0,
+    0
+   ],
+   "driver": [
+    -8,
+    0,
+    0
+   ]
+  },
+  "labels": {
+   "button": [
+    "Button",
+    "PBS-110"
+   ],
+   "led": [
+    "Light",
+    "green LED, 3 mm"
+   ],
+   "lid": [
+    "Lid",
+    "printed"
+   ],
+   "radio": [
+    "XIAO nRF52840 + LoRa",
+    "Wio-SX1262, 865 MHz"
+   ],
+   "driver": [
+    "Driver board",
+    "transistor, diode, fuse"
+   ],
+   "plug": [
+    "USB-C plug",
+    "from a phone charger"
+   ],
+   "case": [
+    "Case",
+    "printed"
+   ],
+   "pack": [
+    "Battery pack shell",
+    "printed, snaps out"
+   ],
+   "cell": [
+    "LiPo battery",
+    "1800 mAh, protected"
+   ],
+   "charger": [
+    "Charger board",
+    "TP4056, USB-C"
+   ],
+   "cover": [
+    "Battery pack cover",
+    "printed"
+   ]
+  }
+ }
+}

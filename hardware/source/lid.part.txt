@@ -1,0 +1,37 @@
+partdown 3
+part "Lid" {
+  use case = part("case.part")
+  material "PETG"
+  color "#ece9e1"
+  made by print(walls: 4, infill: 30)
+  or made by print(walls: 4, infill: 30), material "ASA"
+  let room = case.room
+  let width = room + 2.6 mm
+  let button_y = 32 mm + room
+  // Covers the electronics bay, level with the pack's face
+  sketch plan on xy(21.6 mm) { outline = rect(82.8 mm, width, center: [0, 40.6 mm + width / 2]) }
+  plate = extrude(plan, 2 mm)
+  far_corners = fillet(edges(plate.back, plate.left + plate.right), 5 mm)
+  soft = chamfer(edges(plate.top, plate.sides + far_corners), 0.6 mm)
+  screws = hole(plate.top, at: [[-36.2 mm, 44.4 mm], [36.2 mm, 44.4 mm], [-36.2 mm, 38 mm + room], [36.2 mm, 38 mm + room]], d: 2.8 mm, countersink_d: 5 mm)
+  // Tongues that close the two cable slots, just above each cable
+  sketch usb_tongue_plan on xy(21.8 mm) { tongue = rect(1.7 mm, case.cable_d - 0.4 mm, center: [40.4 mm, 54 mm]) }
+  usb_tongue = extrude(usb_tongue_plan, 21.8 mm - 11.1 mm - case.cable_d / 2 - 0.2 mm, down: true)
+  sketch lead_tongue_plan on xy(21.8 mm) { tongue = rect(case.lead_d - 0.4 mm, 1.7 mm, center: [-24 mm, 42.2 mm + room]) }
+  lead_tongue = extrude(lead_tongue_plan, 21.8 mm - 8 mm - case.lead_d - 0.2 mm, down: true)
+  // Holes for the button and the light
+  button_hole = hole(plate.top, at: [[24 mm, button_y]], d: 7.2 mm)
+  light_hole = hole(plate.top, at: [[2 mm, button_y]], d: 3.2 mm)
+  // Names, cut in. The lead's name says that no mains belongs here
+  sketch words_plan on plate.top {
+    button_name = text("PRESS", height: 4 mm, at: [24 mm, button_y - 13 mm], align: center)
+    light_name = text("ON", height: 4 mm, at: [2 mm, button_y - 13 mm], align: center)
+    lead_name = text("5 V ONLY", height: 4 mm, at: [-24 mm, button_y - 2 mm], align: center)
+  }
+  words = cut(words_plan, depth: 0.6 mm)
+  frame button_seat = place(origin: [24 mm, button_y, 23.6 mm], z: [0, 0, 1])
+  frame light_seat = place(origin: [2 mm, button_y, 21.6 mm], z: [0, 0, 1])
+  frame home = place(origin: [0, 0, 0], z: [0, 0, 1])
+  // It prints with its face on the bed, so the tongues need no supports
+  frame print_bed = place(plate.top, at: [0, 60 mm])
+}
