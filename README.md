@@ -6,7 +6,7 @@ Switches a lamp or another small 230 V load on and off over LoRa radio, from you
 |---|---|
 | ![The closed unit: a red button, a green light and the words 5 V ONLY at the coil lead](docs/images/closed.png) | ![The battery pack tipped out of the case](docs/images/pack_out.png) |
 
-The printed unit is 83 × 87 × 24 mm. Its two cables are not drawn here.
+The printed unit is 83 × 87 × 24 mm, plus 1.4 mm where the battery pack latches on. Its two cables are not drawn here.
 
 > [!CAUTION]
 > **This is an uncertified proof of concept that controls 230 V.** The program compiles and its logic is tested on a computer. Nothing has been printed, wired or run on real parts yet, and nobody has tested it for electrical safety.
@@ -181,7 +181,7 @@ Finish all soldering before the battery goes in.
 1. Cut the XIAO's D0 pin, join the boards and check them with a meter, [as described above](#first-before-the-two-boards-are-joined-cut-the-d0-pin). Build the driver board: transistor, fuse, diode and resistors.
 2. Glue the spring half of the contacts into the case's tower, with its wires led out through the opening.
 3. Wire the pack: cell red to B+, black to B−, OUT+ and OUT− to the flat half of the contacts. If you change the cell's plug, do one wire at a time, keep the bare ends apart, and do not solder onto the cell itself.
-4. **Check with a meter that plus meets plus, and that the magnets attract, before you glue the pack's contacts.** Let this half find its place on the other one, and then glue it. Screw on the pack's cover, and charge the pack through its own USB-C socket until its light shows that it is full.
+4. **Check with a meter that plus meets plus, and that the magnets attract, before you glue the pack's contacts.** Let this half find its place on the other one, and then glue it. Screw on the pack's cover with its rib toward the inside, behind the latch, and charge the pack through its own USB-C socket until its light shows that it is full.
 5. Fit the button and the light into the lid. A drop of glue holds the light.
 6. Stick the driver board and the radio to the floor with foam tape, the radio's USB socket toward the slot in the side wall. Keep the antenna flat along the outer wall, away from the battery.
 7. Plug the charger's cable into the XIAO and lay it into the side slot. Lay the coil lead into the top slot and put a tight cable tie round it just inside the wall, so that it cannot be pulled out.
