@@ -10,6 +10,7 @@ inline void pinMode(uint8_t, uint8_t) {}
 extern uint32_t fakeMs;
 inline uint32_t millis() { return fakeMs; }
 inline void delay(uint32_t ms) { fakeMs += ms; }
+inline void delayMicroseconds(uint32_t) {}
 void digitalWrite(uint8_t pin, uint8_t level);
 int digitalRead(uint8_t pin);
 

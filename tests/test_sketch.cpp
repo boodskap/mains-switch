@@ -1,5 +1,6 @@
 // Runs the sketch itself against a pretend charger, coil, button and receiver: tests/run.sh
 #include <cstdio>
+#include <initializer_list>
 
 #include "mains_switch.ino"
 
@@ -13,6 +14,8 @@ uint16_t silentUplinks = 0;
 FakeLorawan lorawan;
 
 static bool pressed = false, pinCoil = false, leadBroken = false, transistorShorted = false, transistorDead = false;
+static bool d0PulledUp = false;  // the XIAO's D0 pin was not cut
+static bool closed = false;      // the relay was on for longer than a try
 static int failures = 0;
 #define CHECK(x) do { if (!(x)) { std::printf("FAILED line %d: %s\n", __LINE__, #x); failures++; } } while (0)
 
@@ -22,12 +25,16 @@ static bool relayOn() { return powered() && !leadBroken && conducts(); }
 void digitalWrite(uint8_t pin, uint8_t level) { if (pin == PIN_COIL) pinCoil = level; }
 int digitalRead(uint8_t pin) {
   if (pin == PIN_BUTTON) return pressed ? LOW : HIGH;
+  if (d0PulledUp) return HIGH;
   return powered() && !leadBroken && !conducts() ? HIGH : LOW;
 }
 
 static void run(uint32_t ms) {
   const uint32_t until = fakeMs + ms;
-  while (static_cast<int32_t>(until - fakeMs) > 0) coilTask();
+  while (static_cast<int32_t>(until - fakeMs) > 0) {
+    coilTask();
+    closed |= relayOn();
+  }
 }
 static void press() {
   pressed = true;
@@ -67,7 +74,7 @@ static struct Receiver {
 
 static void start(bool power = true) {
   fakePower.USBREGSTATUS = power;
-  leadBroken = transistorShorted = transistorDead = pressed = false;
+  leadBroken = transistorShorted = transistorDead = d0PulledUp = pressed = false;
   settings.link = kHomeReceiver;
   silentUplinks = 0;
   lorawan.in = true;
@@ -226,6 +233,54 @@ int main() {
   run(1000);
   receiver.round();
   CHECK(receiver.fault == 1 && receiver.on == 0 && !pinCoil);
+
+  // The same if it fails while the load is on.
+  start();
+  press();
+  CHECK(relayOn());
+  transistorDead = true;
+  run(1000);
+  receiver.round();
+  CHECK(receiver.fault == 1 && receiver.on == 0 && !pinCoil);
+
+  // D0 not cut, so it always reads high: a fault before anybody switches on, and the relay never moves.
+  for (const bool byButton : {true, false}) {
+    start(false);
+    d0PulledUp = true;
+    closed = false;
+    fakePower.USBREGSTATUS = 1;
+    run(2000);
+    receiver.round();
+    CHECK(receiver.fault == 1 && receiver.on == 0);
+    if (byButton) press();
+    else receiver.ask(1);
+    for (int i = 0; i < 3; i++) receiver.round();
+    CHECK(!closed && !pinCoil && receiver.on == 0 && receiver.fault == 1);
+  }
+  // If it starts later, the next order finds it first. So does the regular try, without an order.
+  for (const bool order : {true, false}) {
+    start();
+    receiver.round();
+    d0PulledUp = true;
+    closed = false;
+    if (order) press();
+    else run(11000);
+    receiver.round();
+    CHECK(!closed && receiver.fault == 1 && receiver.on == 0);
+  }
+  // It starts while the load is on: off within a second.
+  start();
+  press();
+  d0PulledUp = true;
+  run(1000);
+  receiver.round();
+  CHECK(!relayOn() && receiver.fault == 1);
+  // A healthy unit is not disturbed by the tries: the relay stays still, without a fault.
+  start();
+  closed = false;
+  run(60000);
+  receiver.round();
+  CHECK(!closed && receiver.fault == 0);
 
   // LoRaWAN: sent is not heard. Only a real answer without an order makes it ready.
   start();

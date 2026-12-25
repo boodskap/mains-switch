@@ -14,12 +14,16 @@
 #include "coil_check.h"
 #include "switch_logic.h"
 
-constexpr uint8_t PIN_SENSE = D0;   // the coil's lower end, through 47k, with 100k to GND
+// The coil's lower end, through 47k, with 100k to GND. The XIAO's D0 pin must not reach the radio
+// board, which has 10k from D0 to 3V3: see the README.
+constexpr uint8_t PIN_SENSE = D0;
 constexpr uint8_t PIN_COIL = D6;    // 1k to the transistor's base, and the light
 constexpr uint8_t PIN_BUTTON = D7;  // to GND
 
 constexpr uint32_t POWER_STEADY_MS = 1000;  // the charger's 5 V count after this long
 constexpr uint32_t PRESS_MS = 40;
+constexpr uint32_t TRY_EVERY_MS = 10000;  // while off, try the transistor this often
+constexpr uint32_t TRY_US = 100;          // a relay needs some milliseconds to move
 
 // What the reports are about
 struct State {
@@ -64,14 +68,30 @@ bool timeIsUp(uint32_t now) {
   return settings.link == kHomeReceiver && now - onSince >= LOST_CONTACT_MS && now - heardAt >= LOST_CONTACT_MS;
 }
 
+// Switches the transistor on for a moment and looks whether D0 follows. If it doesn't, nothing here
+// could tell a working coil from a broken one. Call it only while the coil is off.
+bool pinFollows() {
+  for (int i = 0; i < 3; i++) {
+    digitalWrite(PIN_COIL, HIGH);
+    delayMicroseconds(TRY_US);
+    const bool low = digitalRead(PIN_SENSE) == LOW;
+    digitalWrite(PIN_COIL, LOW);
+    if (low) return true;
+    delayMicroseconds(TRY_US);
+  }
+  return false;
+}
+
 void coilTick() {
   static load::Lasting powerLasts;
   static load::CoilCheck check;
   static bool driven = false;
+  static uint32_t triedAt = 0;
   const uint32_t now = millis();
   const bool power = powerLasts(chargerGives5V(), now, POWER_STEADY_MS);
   const load::CoilFault fault = check.look(power, driven, digitalRead(PIN_SENSE) == HIGH, now);
   const bool pressed = pressedNow(now);
+  if (!power) triedAt = now - TRY_EVERY_MS;  // try as soon as the charger is back
 
   taskENTER_CRITICAL();
   powerSteady = power;
@@ -81,6 +101,14 @@ void coilTick() {
   // Switching off here counts as a press, so that an order on its way does not undo it.
   if (wasOn ? pressed || fault != load::CoilFault::kNone || timeIsUp(now) : pressed && fault == load::CoilFault::kNone) theSwitch.button();
   if (theSwitch.on() && !wasOn) onSince = now;
+  // Try before each switching on, and now and then while off. No interruption may stretch it.
+  if (power && !driven && fault == load::CoilFault::kNone && (theSwitch.on() || now - triedAt >= TRY_EVERY_MS)) {
+    triedAt = now;
+    if (!pinFollows()) {
+      coilFault = check.stayedHigh();
+      if (theSwitch.on()) theSwitch.button();
+    }
+  }
   driven = theSwitch.on();
   digitalWrite(PIN_COIL, driven ? HIGH : LOW);
   taskEXIT_CRITICAL();

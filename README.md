@@ -57,6 +57,7 @@ The pictures are drawn from the 3D model. Small details on the bought boards are
 | Everybody forgets it | Off after the longest run, `max_run_min` |
 | Somebody presses the button while an order is on its way | The button wins |
 | The coil lead breaks, or the transistor fails | `sensor_fault` warns on the receiver's page. If the transistor stays on, only the charger or the breaker can switch off |
+| The XIAO's D0 pin was not cut (see [Wiring](#wiring)), so the check of the coil can't work | It refuses to switch on, and `sensor_fault` warns. While off, it tries the transistor every 10 seconds and before each switching on, for a ten-thousandth of a second. By our reckoning that is too short for the relay to move |
 | **The relay's contacts stick** | **Nothing. The unit can't see the mains side.** It would report "off" while the load is on. That is what the breaker is for |
 
 ## Parts and cost
@@ -116,6 +117,15 @@ PETG or ASA, 4 walls, 0.2 mm layers. Nothing needs supports, and the files alrea
 
 Also as a [PDF to print](docs/wiring_diagram.pdf).
 
+### First, before the two boards are joined: cut the D0 pin
+
+> [!IMPORTANT]
+> The radio board has a 10 kΩ resistor from D0 to 3V3 and a small button from D0 to GND. If the XIAO's D0 pin reaches it, the unit can't check its coil lead, and it reports a fault and will not switch on.
+>
+> 1. With the XIAO's USB socket at the top, D0 is the first pin on the left. **Cut that one pin flush with its black strip,** so that it can't enter the radio board. If the pin strip isn't soldered yet, pull that pin out of it instead.
+> 2. Solder the wire for D0 to the XIAO itself, and the battery lead to the BAT pads. Then join the boards.
+> 3. **Check with a meter, with no battery, no USB and nothing else on the D0 wire yet:** between D0 and 3V3 there must not be about 10 kΩ. If there is, the pin still touches the radio board.
+
 ### Our side, 5 V
 
 | From | To |
@@ -128,11 +138,11 @@ Also as a [PDF to print](docs/wiring_diagram.pdf).
 | D6 | 1 kΩ, and from there to the BC337's base |
 | 10 kΩ | Between base and GND. **It keeps the relay off while the chip starts. Never leave it out** |
 | 1N4007 | Between the A1 and A2 wires, stripe on the A1 (+) side |
-| Coil lead's A2 wire | 47 kΩ to D0, and 100 kΩ from D0 to GND |
+| Coil lead's A2 wire | 47 kΩ to the wire on the XIAO's D0, whose pin is cut, and 100 kΩ from D0 to GND |
 | D6 | Another 1 kΩ, then the LED's long leg. Its short leg goes to GND |
 | Button | D7 and GND |
 
-The radio board uses D1 to D5 and D8 to D10, so leave those free. The BAT pads are under the XIAO: solder that lead before the radio board covers them. The usual BC337 has its legs in the order collector, base, emitter, seen with the flat side toward you and the legs down. Check your maker's sheet.
+The radio board uses D1 to D5 and D8 to D10, so leave those free. The BAT pads are under the XIAO, and the radio board covers them. The usual BC337 has its legs in the order collector, base, emitter, seen with the flat side toward you and the legs down. Check your maker's sheet.
 
 ### The mains side, for the electrician
 
@@ -168,7 +178,7 @@ The program loads from the Arduino IDE over USB-C. **Fit the antenna before you 
 
 Finish all soldering before the battery goes in.
 
-1. Build the driver board: transistor, fuse, diode and resistors.
+1. Cut the XIAO's D0 pin, join the boards and check them with a meter, [as described above](#first-before-the-two-boards-are-joined-cut-the-d0-pin). Build the driver board: transistor, fuse, diode and resistors.
 2. Glue the spring half of the contacts into the case's tower, with its wires led out through the opening.
 3. Wire the pack: cell red to B+, black to B−, OUT+ and OUT− to the flat half of the contacts. If you change the cell's plug, do one wire at a time, keep the bare ends apart, and do not solder onto the cell itself.
 4. **Check with a meter that plus meets plus, and that the magnets attract, before you glue the pack's contacts.** Let this half find its place on the other one, and then glue it. Screw on the pack's cover, and charge the pack through its own USB-C socket until its light shows that it is full.
@@ -184,11 +194,11 @@ Two screws through the back, behind the pack, hold it on the wall. Keep it indoo
 
 Connect the relay module's A1 and A2 on the table. **Nothing is connected to 11, 12 and 14 except a meter that beeps.**
 
-1. Plug in the charger. The green light and the relay's own light stay off, and the meter is silent between 11 and 14.
+1. Plug in the charger and wait a minute. The green light and the relay's own light stay off, the relay does not click, and the meter is silent between 11 and 14. The receiver shows no fault. If it does, check the D0 pin and the coil lead first.
 2. Press the button. Both lights come on, and the meter beeps. Press again: all off.
 3. Switch on, and pull the charger. The relay lets go at once. Plug it in again: it must **stay off**.
 4. Switch on, and take the XIAO's reset: off, and it stays off.
-5. Unplug the coil lead while it is off. After a few seconds the receiver shows a warning, and the button does nothing until you have pulled and replaced the charger.
+5. Unplug the coil lead while it is off. After a few seconds the receiver shows a warning, and the button does nothing until you have pulled and replaced the charger. **Do not skip this one: it is the only proof that the warning works.**
 
 Only when all five are right, hand it to the electrician. After the installation, the electrician repeats steps 2 and 3 with the real load.
 

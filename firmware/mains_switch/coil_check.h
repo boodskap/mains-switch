@@ -15,7 +15,8 @@ namespace load {
 enum class CoilFault : uint8_t {
   kNone,
   kNoCoil,      // LOW although off: lead broken or loose, fuse open, or the transistor stays on
-  kNotDriving,  // HIGH although on: the transistor does not switch, or the lead is shorted
+  kNotDriving,  // HIGH although on: the transistor does not switch, the lead is shorted, or the
+                // XIAO's D0 pin was not cut, so that the radio board holds it HIGH
 };
 
 constexpr uint32_t COIL_FAULT_MS = 500;  // longer than any bounce of a relay or a plug
@@ -33,6 +34,12 @@ class CoilCheck {
     const bool notDriving = notDriving_(driven && high, now, COIL_FAULT_MS);
     if (fault_ == CoilFault::kNone && noCoil) fault_ = CoilFault::kNoCoil;
     if (fault_ == CoilFault::kNone && notDriving) fault_ = CoilFault::kNotDriving;
+    return fault_;
+  }
+
+  // The transistor was on for a moment, too short for the relay, and the pin stayed HIGH.
+  CoilFault stayedHigh() {
+    if (fault_ == CoilFault::kNone) fault_ = CoilFault::kNotDriving;
     return fault_;
   }
 
