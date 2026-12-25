@@ -64,7 +64,7 @@ The pictures are drawn from the 3D model. Small details on the bought boards are
 
 About **₹5,800** before delivery and without the electrician, if you have a spare phone charger and cable. Prices were on Indian shops' pages in December 2026, and those marked "est." are our estimates. The home receiver is separate and costs about ₹3,100. One receiver serves all your sensors.
 
-### The control unit, about ₹2,390
+### The control unit, about ₹2,410
 
 | Part | About ₹ |
 |---|---|
@@ -76,8 +76,9 @@ About **₹5,800** before delivery and without the electrician, if you have a sp
 | Transistor BC337 ([DNA Tech](https://www.dnatechindia.com/bc-337-npn-transistor.html)) | 5 |
 | Diode 1N4007, and a resettable fuse with 200 mA hold current | 15 (est.) |
 | Resistors: two of 1 kΩ, one each of 10, 47 and 100 kΩ. A green 3 mm LED | 20 (est.) |
-| Piece of perforated board, 24 × 28 mm | 20 (est.) |
-| M2.5 × 8 mm screws: 3 pan head, 4 countersunk | 30 (est.) |
+| Piece of perforated board, 19 × 28 mm. Not needed with the [circuit board](#circuit-board) | 20 (est.) |
+| M2.5 × 8 mm screws: 3 pan head for the pack, 4 countersunk for the lid | 30 (est.) |
+| Wall screws with plugs: two 4 mm pan head, two 3.5 mm countersunk | 20 (est.) |
 | About 70 g of PETG filament | 85 (est.) |
 | Two-core round cable with an outer sheath, 2 × 0.5 mm², 300/500 V, up to 2 m, about 6 mm thick | 60 (est.) |
 | Wire, heat-shrink tube, foam and mounting tape, small cable ties, epoxy | 100 (est.) |
@@ -111,6 +112,8 @@ PETG or ASA, 4 walls, 0.2 mm layers. Nothing needs supports, and the files alrea
 
 [`mains_switch_plate.3mf`](hardware/mains_switch_plate.3mf) holds all four together, set to PETG, and [`mains_switch.step`](hardware/mains_switch.step) is for changing them in a CAD program. The pack is the same as in our other indoor sensors. **Do not print anything for the mains side.**
 
+A pull of 20 N at the lid of a unit on its four wall screws reached 7 times the strength needed in a simulation (PETG at 40 °C, a brief pull). The latch and the pack are the shared ones and were simulated there, at 2 to 3 times. These are estimates and not tests of a printed part. **Print one pack first and try its latch.**
+
 ## Wiring
 
 ![Wiring diagram with every part named](docs/images/wiring.png)
@@ -120,6 +123,8 @@ Also as a [PDF to print](docs/wiring_diagram.pdf).
 ### First, before the two boards are joined: cut the D0 pin
 
 > [!IMPORTANT]
+> This is for hand wiring only. **With our [circuit board](#circuit-board), do not cut it.**
+>
 > The radio board has a 10 kΩ resistor from D0 to 3V3 and a small button from D0 to GND. If the XIAO's D0 pin reaches it, the unit can't check its coil lead, and it reports a fault and will not switch on.
 >
 > 1. With the XIAO's USB socket at the top, D0 is the first pin on the left. **Cut that one pin flush with its black strip,** so that it can't enter the radio board. If the pin strip isn't soldered yet, pull that pin out of it instead.
@@ -160,6 +165,42 @@ The radio board uses D1 to D5 and D8 to D10, so leave those free. The BAT pads a
 - After a short circuit at the load, have the relay checked or replaced. Its contacts may have welded.
 - Local rules come first. Ask for the insulation, earth and RCCB tests that they require.
 
+## Circuit board
+
+![Top and bottom of the circuit board](docs/images/pcb.png)
+
+![The board with the radio boards on it](docs/images/pcb_assembled.png)
+
+The board replaces the wiring of our side above, and the hand wiring stays the other way to build it. **It carries 5 V and less, and no mains wire ever goes near it.** The relay stays in its own enclosure. The radio boards are the same bought ones, and the program does not change.
+
+> [!IMPORTANT]
+> This board has been designed and checked on a computer only. Nobody has made or tested one. Have someone qualified review it before you order it.
+
+Everything is in [`hardware/pcb`](hardware/pcb): the KiCad 9 project, the [schematic](hardware/pcb/fabrication/mains_switch_schematic.pdf), the [files for the board maker](hardware/pcb/fabrication/mains_switch_gerbers.zip), the [parts list](hardware/pcb/fabrication/mains_switch_parts_list.csv) and an [assembly drawing](hardware/pcb/fabrication/mains_switch_assembly_drawing.pdf). Order it with 2 layers, 1.6 mm thick, with a lead-free finish. The shop numbers in the parts list are empty, because we could not check them.
+
+What differs from the hand wiring:
+
+- **Do not cut the D0 pin here.** The board itself leaves D0 open at the radio board. Never plug the radio board straight onto an XIAO whose D0 pin is not cut.
+- The transistor is a BC817-40 and the diode an M7, the small versions for boards.
+- A further transistor (AO3401A) keeps a battery that is plugged in the wrong way round away from the XIAO. Still check the plug with a meter first.
+
+| Plug | For |
+|---|---|
+| J1 `BATTERY`, JST PH, 2 pins | The wires from the case's contacts, + and − as marked |
+| J2 `COIL`, JST XH, 3 pins, the middle one free | The coil lead, `A1` and `A2` |
+| J3 `LID`, JST XH, 4 pins | `L+` and `L-` to the light, the two `B` to the button |
+
+The three plugs have different sizes, so that they can't be swapped. The resistor for the light is on the board.
+
+1. Solder the small parts first, or have the board maker do it, and then the three sockets. C1 and C2 have to be on before the radio board covers them.
+2. Solder a short stiff wire to each BAT pad under the XIAO, straight down. Put the XIAO on, its USB socket at the side marked USB, with these wires through the two inner holes. Check that they touch nothing else, solder them and the 14 pins, and cut them to 2 mm or less.
+3. Solder two rows of seven pins for the radio board. Plug it on **face down, with its button at the end marked BUTTON**. The wrong way round puts the supply on the wrong pins. Fit the antenna.
+4. Check with a meter that BAT+ and GND, 3V3 and GND, and 5V and GND are not joined.
+5. Give it power from USB first, without the battery and the coil lead, and load the program. Then unplug USB, check the battery's plus and minus with a meter, and plug it in.
+6. Lay the board on the three posts in the case and hold it with three **M2 × 5 mm** screws. Longer ones come through the back.
+
+Then go on with step 5 of [Putting it together](#putting-it-together). In step 6 only the antenna is left to place. **Do the whole table test.**
+
 ## Loading the firmware
 
 The program loads from the Arduino IDE over USB-C. **Fit the antenna before you power the radio, and keep the coil lead disconnected while you program:** a computer's USB port also gives the 5 V that let the relay switch.
@@ -183,12 +224,12 @@ Finish all soldering before the battery goes in.
 3. Wire the pack: cell red to B+, black to B−, OUT+ and OUT− to the flat half of the contacts. If you change the cell's plug, do one wire at a time, keep the bare ends apart, and do not solder onto the cell itself.
 4. **Check with a meter that plus meets plus, and that the magnets attract, before you glue the pack's contacts.** Let this half find its place on the other one, and then glue it. Screw on the pack's cover with its rib toward the inside, behind the latch, and charge the pack through its own USB-C socket until its light shows that it is full.
 5. Fit the button and the light into the lid. A drop of glue holds the light.
-6. Stick the driver board and the radio to the floor with foam tape, the radio's USB socket toward the slot in the side wall. Keep the antenna flat along the outer wall, away from the battery.
+6. Stick the driver board and the radio down with foam tape, the radio's USB socket toward the slot in the side wall. The driver board lies across the post in the left half, and **has to leave the wall screw beside it free**. Keep the antenna flat along the outer wall, away from the battery.
 7. Plug the charger's cable into the XIAO and lay it into the side slot. Lay the coil lead into the top slot and put a tight cable tie round it just inside the wall, so that it cannot be pulled out.
 8. Do the table test below. Then screw the lid on. Its two tongues close the slots above the cables.
 9. Put the pack's two tabs into the slots, and press the other end down until it clicks.
 
-Two screws through the back, behind the pack, hold it on the wall. Keep it indoors, dry, and within reach.
+**Four screws hold it on the wall:** two 4 mm pan head ones behind the pack, and two 3.5 mm countersunk ones at the ends of the electronics bay. All four can be reached with the pack out and the lid off. Use all of them: with the two behind the pack alone, a pull at the lid can crack the floor. Keep the unit indoors, dry, and within reach.
 
 ### Table test, with no mains anywhere
 
@@ -262,6 +303,7 @@ It is meant as a starting point that a company can take further. **It must not b
 - **Test first:** everything electrical, in a proper laboratory: insulation between coil and mains with this wiring, heating at full load, thousands of switchings with real LED lamps and motors, contact welding, power dips, and radio interference.
 - **See the contacts:** an isolated sensor on the switched side, so that stuck contacts are noticed, and a second relay in series that can still switch off.
 - **Switch faster:** let the radio listen all the time, so that an order takes a second. There is enough power for it while the charger is in.
+- **One circuit board:** our board carries bought radio boards. A product would have its own certified radio module on it.
 - **One closed unit:** a certified power supply, the relay and the radio in one flame-retardant housing, with distances and materials that the standards ask for.
 - **Look into:** IS/IEC 60669-2-1 (electronic control devices for household switches) and IS/IEC 60669-2-2 (remote-control switches), WPC equipment type approval for the radio, BIS registration for the cell (IS 16046 Part 2) and the charger, UN 38.3 for shipping the cells, and the rules for electronic waste. Rules change, so ask for the current list.
 
@@ -271,7 +313,7 @@ It is meant as a starting point that a company can take further. **It must not b
 |---|---|
 | [`firmware/mains_switch`](firmware/mains_switch) | The program. `switch_logic.h` decides when the load may be on, and `coil_check.h` finds a broken lead. `sensor_node.h` and `sensor_link.h` are shared with other sensor products and come from the [receiver's repository](https://github.com/boodskap/lora-receiver) |
 | [`lorawan`](lorawan) | Payload formatter for The Things Stack and ChirpStack |
-| [`hardware`](hardware) | STL, 3MF and STEP files, and the source of the 3D model in `source` |
+| [`hardware`](hardware) | STL, 3MF and STEP files, the source of the 3D model in `source`, and the circuit board in `pcb` |
 | [`docs`](docs) | Wiring diagram and pictures |
 | [`tests`](tests) | Checks that need no hardware: `tests/run.sh` |
 

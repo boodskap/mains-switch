@@ -23,10 +23,10 @@ assembly "Mains switch control unit" {
   // The radio's USB socket looks to the right-hand wall, where the charger's cable comes in
   frame radio_at = place(origin: [-1 mm, 54 mm, 2.2 mm], z: [0, 0, 1], x: [-1, 0, 0])
   joint radio_in = fixed(radio_at, radio.foot)
-  frame plug_at = place(origin: [10 mm, 54 mm, 11.1 mm], z: [0, 0, 1], x: [-1, 0, 0])
+  frame plug_at = place(origin: [11.2 mm, 54 mm, 11.4 mm], z: [0, 0, 1], x: [-1, 0, 0])
   joint plug_in = fixed(plug_at, plug.foot, same_way: true)
-  // The driver board lies on the floor, beside the way out for the coil lead
-  frame driver_at = place(origin: [-25.6 mm, 62.2 mm, 2.2 mm], z: [0, 0, 1])
+  // The driver board lies on the floor, and leaves the wall screw beside it free
+  frame driver_at = place(origin: [-22.3 mm, 62.2 mm, 4.7 mm], z: [0, 0, 1])
   joint driver_in = fixed(driver_at, driver.foot)
   joint button_in = fixed(lid.button_seat, button.seat)
   joint led_in = fixed(lid.light_seat, led.collar, same_way: true)

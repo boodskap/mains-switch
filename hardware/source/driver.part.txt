@@ -1,11 +1,11 @@
 partdown 3
 part "Driver board" {
   bought
-  designation "Piece of 2.54 mm perforated board, 24 x 28 mm, with the transistor, diode, fuse and resistors"
+  designation "Piece of 2.54 mm perforated board, 19 x 28 mm, with the transistor, diode, fuse and resistors"
   mass 5 g
   color "#2f6b4f"
   // rough: outline only. The parts on it stand up to about 9 mm high
-  sketch plan on xy { outline = rect(24 mm, 28 mm) }
+  sketch plan on xy { outline = rect(19 mm, 28 mm) }
   board = extrude(plan, 1.6 mm)
   sketch transistor_plan on board.top { transistor = rect(4.8 mm, 3.8 mm, center: [-4 mm, -5 mm]) }
   transistor = extrude(transistor_plan, 7 mm)

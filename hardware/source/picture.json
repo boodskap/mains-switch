@@ -242,11 +242,13 @@
    ],
    "radio": [
     "XIAO nRF52840 + LoRa",
-    "Wio-SX1262, 865 MHz"
+    "Wio-SX1262, 865 MHz",
+    "r"
    ],
    "driver": [
     "Driver board",
-    "transistor, diode, fuse"
+    "transistor, diode, fuse",
+    "l"
    ],
    "plug": [
     "USB-C plug",

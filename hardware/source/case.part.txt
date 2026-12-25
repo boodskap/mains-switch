@@ -70,8 +70,10 @@ part "Case" {
   sketch wire_plan on xz(-16 mm) { way = rect(5 mm, 3 mm, center: [-28 mm, 3.5 mm]) }
   wire_way = cut(wire_plan, depth: 25.4 mm)
 
-  // Two wall screws, hidden behind the pack
-  wall_screws = hole(pack_bay.floor, at: [[-5 mm, 19.6 mm], [27 mm, 19.6 mm]], d: 4.5 mm)
+  // Two wall screws, hidden behind the pack, on a thicker floor
+  sketch pack_pad_plan on pack_bay.floor { pad = rect(49 mm, 24 mm, center: [13 mm, 19.6 mm]) }
+  pack_pad = extrude(pack_pad_plan, 2 mm)
+  wall_screws = hole(pack_pad.top, at: [[-5 mm, 19.6 mm], [27 mm, 19.6 mm]], d: 4.5 mm)
 
   // Posts for the lid's screws
   let posts = [[-36.2 mm, 44.4 mm], [36.2 mm, 44.4 mm], [-36.2 mm, 38 mm + room], [36.2 mm, 38 mm + room]]
@@ -79,10 +81,22 @@ part "Case" {
   lid_posts = extrude(posts_plan, 19.6 mm)
   lid_pilots = hole(lid_posts.top, at: posts, d: 2.1 mm, depth: 9 mm)
 
+  // Two more wall screws, 3.5 mm countersunk, at the ends of the electronics bay
+  // why: with the two behind the pack alone, a pull at the lid's far edge cracked the floor in a simulation.
+  // Their heads stay below a circuit board, so put these screws in first
+  sketch end_pads_plan on electronics_bay.floor { pads = repeat(rect(7.4 mm, 17 mm), at: [[-36 mm, 26.2 mm + room], [36 mm, 26.2 mm + room]]) }
+  end_pads = extrude(end_pads_plan, 2.3 mm)
+  end_screws = hole(end_pads.top, at: [[-35.8 mm, 26.2 mm + room], [35.8 mm, 26.2 mm + room]], d: 4 mm, countersink_d: 7 mm)
+
+  // Three posts for a circuit board, with M2 x 5 mm screws. Hand-wired units don't use them.
+  sketch board_posts_plan on electronics_bay.floor { posts = repeat(circle(d: 5 mm), at: [[29.6 mm, 43.9 mm], [-21 mm, 43.9 mm], [-20.2 mm, 59.6 mm]]) }
+  board_posts = extrude(board_posts_plan, 2.5 mm)
+  board_pilots = hole(board_posts.top, at: [[29.6 mm, 43.9 mm], [-21 mm, 43.9 mm], [-20.2 mm, 59.6 mm]], d: 1.6 mm, depth: 3.8 mm)
+
   // Way in for the charger's cable, level with the USB socket. It is open at the top, so that the cable
   // is laid in with its plug on, and a tongue of the lid closes it. The plug can't be pulled through.
   param cable_d = 4.2 mm in 3..6 mm "USB cable diameter"
-  let usb_low = 11.1 mm - cable_d / 2
+  let usb_low = 11.4 mm - cable_d / 2
   sketch usb_cable_plan on yz(50 mm) { slot = rect(cable_d, 30 mm, center: [54 mm, usb_low + 15 mm]) }
   usb_cable_slot = cut(usb_cable_plan, depth: 11 mm)
   // Way out for the coil lead, in another wall, so that the two are not mixed up

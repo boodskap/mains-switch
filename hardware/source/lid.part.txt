@@ -16,7 +16,7 @@ part "Lid" {
   screws = hole(plate.top, at: [[-36.2 mm, 44.4 mm], [36.2 mm, 44.4 mm], [-36.2 mm, 38 mm + room], [36.2 mm, 38 mm + room]], d: 2.8 mm, countersink_d: 5 mm)
   // Tongues that close the two cable slots, just above each cable
   sketch usb_tongue_plan on xy(21.8 mm) { tongue = rect(1.7 mm, case.cable_d - 0.4 mm, center: [40.4 mm, 54 mm]) }
-  usb_tongue = extrude(usb_tongue_plan, 21.8 mm - 11.1 mm - case.cable_d / 2 - 0.2 mm, down: true)
+  usb_tongue = extrude(usb_tongue_plan, 21.8 mm - 11.4 mm - case.cable_d / 2 - 0.2 mm, down: true)
   sketch lead_tongue_plan on xy(21.8 mm) { tongue = rect(case.lead_d - 0.4 mm, 1.7 mm, center: [-24 mm, 42.2 mm + room]) }
   lead_tongue = extrude(lead_tongue_plan, 21.8 mm - 8 mm - case.lead_d - 0.2 mm, down: true)
   // Holes for the button and the light
