@@ -13,11 +13,16 @@ The printed unit is 83 × 87 × 24 mm, plus 1.4 mm where the battery pack latche
 ![The board with the radio boards on it](docs/images/pcb_assembled.png)
 
 > [!CAUTION]
-> **This is an uncertified proof of concept that controls 230 V.** The program compiles and its logic is tested on a computer. Nothing has been printed, wired or run on real parts yet, and nobody has tested it for electrical safety.
+> **This is an uncertified proof of concept that controls 230 V.** Nobody has tested it for electrical safety.
 >
 > - **No mains wire ever goes into the printed case.** Mains stays in bought, rated, closed enclosures.
 > - **A licensed electrician does all the mains work,** and checks the whole installation before it is used. Interns, students and anyone else without that licence don't work on the mains side, not even to have a look.
 > - **"Off" does not mean safe to touch.** Relay contacts can stick. Switch off the breaker before anyone changes a bulb or touches the load.
+
+> [!NOTE]
+> This is an open-source prototype, shared for you to build, learn from and improve. The programs are tested on a computer, and trying them on real boards is the next step. Please review the design for your own needs and use it at your own discretion. If you build one, we'd love to hear how it goes.
+>
+> **This product works with mains power or safety. Have a qualified person check it before use, and don't rely on it as your only protection.**
 
 ## What it may switch
 
