@@ -8,6 +8,10 @@ Switches a lamp or another small 230 V load on and off over LoRa radio, from you
 
 The printed unit is 83 × 87 × 24 mm, plus 1.4 mm where the battery pack latches on. Its two cables are not drawn here.
 
+![Top and bottom of the circuit board](docs/images/pcb.png)
+
+![The board with the radio boards on it](docs/images/pcb_assembled.png)
+
 > [!CAUTION]
 > **This is an uncertified proof of concept that controls 230 V.** The program compiles and its logic is tested on a computer. Nothing has been printed, wired or run on real parts yet, and nobody has tested it for electrical safety.
 >
@@ -170,9 +174,7 @@ The radio board uses D1 to D5 and D8 to D10, so leave those free. The BAT pads a
 
 ## Circuit board
 
-![Top and bottom of the circuit board](docs/images/pcb.png)
-
-![The board with the radio boards on it](docs/images/pcb_assembled.png)
+The pictures of the board are [at the top of this page](#mains-switch).
 
 The board replaces the wiring of our side above, and the hand wiring stays the other way to build it. **It carries 5 V and less, and no mains wire ever goes near it.** The relay stays in its own enclosure. The radio boards are the same bought ones, and the program does not change.
 
