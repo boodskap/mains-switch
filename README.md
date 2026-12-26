@@ -181,6 +181,8 @@ The board replaces the wiring of our side above, and the hand wiring stays the o
 > [!IMPORTANT]
 > This board has been designed and checked on a computer only. Nobody has made or tested one. Have someone qualified review it before you order it.
 
+**Try its shape on paper first.** Print the [paper template](hardware/pcb/fabrication/mains_switch_paper_template.pdf) on A4 at 100 % ("Actual size"), check its rulers, stick it on card, cut it out and lay it in the printed case. It shows the outline, the screw holes and the height, not the circuit.
+
 Everything is in [`hardware/pcb`](hardware/pcb): the KiCad 9 project, the [schematic](hardware/pcb/fabrication/mains_switch_schematic.pdf), the [files for the board maker](hardware/pcb/fabrication/mains_switch_gerbers.zip), the [parts list](hardware/pcb/fabrication/mains_switch_parts_list.csv) and an [assembly drawing](hardware/pcb/fabrication/mains_switch_assembly_drawing.pdf). Order it with 2 layers, 1.6 mm thick, with a lead-free finish. The shop numbers in the parts list are empty, because we could not check them.
 
 What differs from the hand wiring:
